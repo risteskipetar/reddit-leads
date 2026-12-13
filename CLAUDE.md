@@ -11,15 +11,36 @@ Reddit Leads is a local dashboard that finds Reddit threads where a product coul
 
 ## Layout
 
-- `server.mjs`: the HTTP server and every route, plus pulls (search, de-duplicate against the tracker, score), drafts, the cleanup round, products and settings.
+The server:
+
+- `server.mjs`: the HTTP server only. It decides who may call it (see Rules) and which route does what; the work is in `lib/`.
+- `lib/http.mjs`: `httpError` (an error the server answers with its status), reading JSON, sending JSON, serving `public/`.
+- `lib/products.mjs`: the product folders in `products/`: listing, reading, saving, and "Fill in from my website".
+- `lib/pull.mjs`: Pull new. Searches, drops threads already in the tracker or outside the time window, has Claude Code score the rest. One pull per product at a time.
+- `lib/threads.mjs`: one thread at a time: the list the page gets, comments and subreddit rules (cached), drafting, the cleanup round, status changes.
+- `lib/settings-api.mjs`: what the Settings screen shows, and the checks a change passes before it's saved.
+- `lib/settings.mjs`: `settings.json` (mode 0600) and the allowed values (`LOOK_BACK`, `MODELS`).
+- `lib/store.mjs`: `tracker.json`, written atomically; `store` is the app's one tracker.
 - `lib/treg.mjs`: treg calls over HTTP when a key is set (settings or `TREG_TOKEN`), otherwise through the `treg` CLI. `tregStatus` checks a key and reads the balance.
 - `lib/reddit.mjs`: the treg endpoints used (post search, thread comments, subreddit rules) and their normalisers.
 - `lib/claude.mjs`: runs `claude -p` headless with a JSON schema. It removes `ANTHROPIC_API_KEY` from the environment so the call uses the claude.ai plan, and it passes no tools and no MCP servers.
 - `lib/prompts.mjs`: system prompts and schemas for scoring, mention checks, drafting and "Fill in from my website".
 - `lib/cleanup.mjs`: the cleanup round. The default rules are `prompts/cleanup-rules.md`; the user's edits are saved as `cleanup-rules.md` in the root and win.
 - `lib/site.mjs`: reads a product website (home page plus up to 7 linked pages) into text.
-- `lib/settings.mjs`, `lib/store.mjs`: `settings.json` (mode 0600) and `tracker.json`, written atomically.
-- `public/`: one page in plain HTML, CSS and JavaScript. The dark tokens are in `styles.css`, and icons are Tabler icons from a CDN.
+
+The page, plain JavaScript modules the browser loads directly:
+
+- `public/app.js`: starts the page and passes clicks, typing and form events to the screen they belong to. Buttons name what they do with `data-action`; each screen exports an `actions` object.
+- `public/js/core.js`: shared state, `api()`, toasts and small helpers. Imports nothing.
+- `public/js/render.js`: the sidebar, and which screen the main area shows.
+- `public/js/threads.js`: the Leads, Mentions, Posted and Ignored screens, Pull new, and what you do to a thread.
+- `public/js/cards.js`: the HTML for a thread card and its reply panel.
+- `public/js/products.js`: the Products screen and the product form.
+- `public/js/settings.js`: the Settings screen.
+- `public/styles.css`: the dark tokens and every style. Icons are Tabler icons from a CDN.
+
+The screens and `render.js` import each other. That's fine for ES modules as long as no module calls another's function while it is still loading: keep top-level code to constants and function definitions.
+
 - `examples/acme-invoices/`: a made-up product, the template for `products/<slug>/`.
 
 ## Rules

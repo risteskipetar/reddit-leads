@@ -106,8 +106,8 @@ Every setting saves as you change it.
 | `settings.json` | The treg key and every setting on the Settings screen. Owner-only, git-ignored. |
 | `cleanup-rules.md` | Your edited cleanup rules, if you edited them. Git-ignored. |
 | `prompts/cleanup-rules.md` | The cleanup rules that ship with the app. |
-| `server.mjs`, `lib/` | The local server: treg calls, Claude Code calls, the website reader, the tracker. No dependencies. |
-| `public/` | The dashboard page. |
+| `server.mjs`, `lib/` | The local server. `server.mjs` holds the routes; `lib/` has one file per job: products, pulls, threads and drafts, settings, treg and Claude Code calls, the website reader, the tracker. No dependencies. |
+| `public/` | The dashboard page: `app.js` starts it, and `js/` has one module per screen, loaded by the browser with no build step. |
 | `open.sh` | Starts, restarts or stops the server and opens the page. |
 | `server.log` | The server's output. Git-ignored. |
 
