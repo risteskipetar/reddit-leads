@@ -1,0 +1,14 @@
+{
+  "name": "reddit-leads",
+  "private": true,
+  "description": "Local dashboard for Reddit threads worth replying to, drafted with Claude Code on your own plan.",
+  "license": "MIT",
+  "repository": "github:risteskipetar/reddit-leads",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Acme Invoices",
+  "short": "Acme",
+  "site": "https://example.com",
+  "pitch": "A web app for freelancers that sends invoices, chases late payments with polite reminders and tracks what each client owes. $9 a month, free for up to 3 clients.",
+  "audience": "Freelancers and one-person studios (designers, developers, writers, consultants) who invoice a handful of clients a month and lose time chasing payments.",
+  "leadQueries": [
+    "invoicing app for freelancers",
+    "simple invoicing software",
+    "freshbooks alternative",
+    "client won't pay invoice",
+    "late payment reminder freelancer",
+    "how do you send invoices",
+    "invoice template freelance",
+    "track unpaid invoices"
+  ],
+  "mentionQueries": [
+    "Acme Invoices"
+  ]
+}

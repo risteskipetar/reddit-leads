@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leads</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141418'/><circle cx='15' cy='15' r='6.5' fill='none' stroke='%23ff6a3d' stroke-width='2.5'/><path d='M20 20l5 5' stroke='%23ff6a3d' stroke-width='2.5' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons-outline.min.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><i class="ti ti-radar-2" aria-hidden="true"></i>Leads</div>
+      <label class="field">
+        <span class="label">Product</span>
+        <select id="product" class="select" aria-label="Product"></select>
+      </label>
+      <nav class="nav" id="nav" aria-label="Views"></nav>
+      <div class="spacer"></div>
+      <div class="pull">
+        <button id="pull" class="btn btn--primary btn--block btn--lg" type="button"><i class="ti ti-refresh" aria-hidden="true"></i><span>Pull new</span></button>
+        <p id="last-pull" class="small muted"></p>
+      </div>
+    </aside>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

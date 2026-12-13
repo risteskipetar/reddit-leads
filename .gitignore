@@ -1,0 +1,11 @@
+# Your data and keys stay on your machine.
+tracker.json
+settings.json
+settings.json.tmp
+tracker.json.tmp
+server.log
+node_modules/
+/cleanup-rules.md
+
+# Your products: the facts your replies are built from. Start from examples/.
+/products/
