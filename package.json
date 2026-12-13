@@ -1,5 +1,6 @@
 {
   "name": "reddit-leads",
+  "version": "0.1.0",
   "private": true,
   "description": "Local dashboard for Reddit threads worth replying to, drafted with Claude Code on your own plan.",
   "license": "MIT",
