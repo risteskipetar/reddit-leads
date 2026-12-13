@@ -126,7 +126,10 @@ function toast(text, kind = 'ok') {
 
 function renderSidebar() {
   const sel = $('#product');
-  sel.innerHTML = state.products.map((p) => `<option value="${esc(p.slug)}" ${p.slug === state.product ? 'selected' : ''}>${esc(p.short)}</option>`).join('');
+  sel.innerHTML = state.products.length
+    ? state.products.map((p) => `<option value="${esc(p.slug)}" ${p.slug === state.product ? 'selected' : ''}>${esc(p.short)}</option>`).join('')
+    : '<option value="">No products yet</option>';
+  sel.disabled = !state.products.length;
 
   const navBtn = (v, n) => `<button type="button" data-view="${v.id}" ${v.id === state.view ? 'aria-current="page"' : ''}>
       <i class="ti ${v.icon}" aria-hidden="true"></i>${v.label}<span class="count">${n || ''}</span></button>`;
@@ -137,6 +140,7 @@ function renderSidebar() {
 
   const btn = $('#pull');
   btn.setAttribute('aria-busy', state.pulling ? 'true' : 'false');
+  btn.disabled = !state.product;
   btn.innerHTML = state.pulling
     ? '<span class="spin" aria-hidden="true"></span><span>Pulling…</span>'
     : '<i class="ti ti-refresh" aria-hidden="true"></i><span>Pull new</span>';
