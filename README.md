@@ -2,6 +2,10 @@
 
 A local dashboard of Reddit threads worth replying to. It finds threads where someone could use your product, keeps track of which ones you've answered or ignored, and drafts replies with Claude Code on your own plan. You read the draft, then post it yourself from your own account. Every draft says you make the product; it never poses as a customer.
 
+![The dashboard with a drafted reply, the subreddit rule check and the cleanup round](.github/screenshot.png)
+
+<sub>The example product, Acme Invoices, with made-up threads.</sub>
+
 Brought to you by:
 
 <p>
