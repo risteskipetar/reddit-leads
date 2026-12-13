@@ -28,6 +28,11 @@ const SORT_MODELS = [
   ['opus', 'Opus'],
   ['fable', 'Fable'],
 ];
+const REPLY_LENGTHS = [
+  ['short', 'Short · two to four sentences'],
+  ['medium', 'Medium · a paragraph or two'],
+  ['detailed', 'Detailed · up to about 200 words'],
+];
 const DRAFT_MODELS = [
   ['', 'Claude Code’s default'],
   ['fable', 'Fable'],
@@ -122,6 +127,14 @@ export function renderSettings() {
           'Claude Code scores every thread from 0 to 100 for how well your product fits it: the “match” on each card. Threads below your choice go to Ignored as sorted out, where you can still restore them.')}
       </div>
       ${dates}
+    </section>
+
+    <section class="group">
+      <h2 class="subhead">Replies</h2>
+      <div class="grid2 grid2--fixed">
+        ${field('Reply length', select('replyLength', REPLY_LENGTHS, s.replyLength),
+          'How long drafts run. Short reads most like a regular comment. For one longer draft, type “longer” next to Redraft instead.')}
+      </div>
     </section>
 
     <section class="group">
