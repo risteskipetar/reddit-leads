@@ -43,7 +43,7 @@ export function renderSidebar() {
     ? 'Searching Reddit, then Claude Code sorts what it finds. About a minute.'
     : lp
       ? `Last pull ${ago(lp.at)} · ${lp.added} new · ${cents(lp.costUsd)}`
-      : 'Searches Reddit through treg, about 3¢ a pull.';
+      : 'Searches Reddit through treg, about 8¢ a pull.';
 }
 
 export function renderMain() {
