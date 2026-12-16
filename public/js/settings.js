@@ -54,6 +54,17 @@ export async function loadSettings() {
   state.settings = await api('/api/settings');
 }
 
+const PROVIDERS = { bedrock: 'Amazon Bedrock', vertex: 'Google Vertex AI', foundry: 'Microsoft Foundry' };
+
+// Signed in, but not on a plan. The app removes the variables that point Claude Code elsewhere, so
+// this is a Console login, or a provider your organization's managed settings choose.
+function offPlanLine(c) {
+  const provider = PROVIDERS[c.provider];
+  if (provider) return `<span class="chip chip--careful">${provider}</span><span>Claude Code is set to use ${provider}, so sorting and drafts are billed there, not to a plan.</span>`;
+  if (c.method === 'api_key') return '<span class="chip chip--careful">API key</span><span>Claude Code is signed in with an API key, so sorting and drafts are billed to the API, not a plan.</span>';
+  return `<span class="chip chip--careful">Not a plan</span><span>Claude Code is signed in another way (${esc(c.method || 'unknown')}), so sorting and drafts may not run on your plan.</span>`;
+}
+
 export function renderSettings() {
   const s = state.settings;
   if (!s) {
@@ -69,9 +80,9 @@ export function renderSettings() {
   const c = s.claude;
   const claudeLine = !c.ok
     ? `<span class="chip chip--no">Not ready</span><span>${esc(c.error)}</span>`
-    : c.apiKey
-      ? '<span class="chip chip--careful">API key</span><span>Claude Code is signed in with an API key, so sorting and drafts are billed to the API, not a plan.</span>'
-      : '<span class="chip chip--ok">Signed in</span><span>Sorting and drafts run on your claude.ai plan. No API credits.</span>';
+    : c.plan
+      ? `<span class="chip chip--ok">Signed in</span><span>Sorting and drafts run on your claude.ai plan${c.method === 'oauth_token' ? ', through the token from claude setup-token' : ''}. No API credits.</span>`
+      : offPlanLine(c);
 
   const custom = s.lookBack === 'custom';
   const dates = custom

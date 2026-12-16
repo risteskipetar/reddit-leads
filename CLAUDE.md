@@ -23,7 +23,7 @@ The server:
 - `lib/store.mjs`: `tracker.json`, written atomically; `store` is the app's one tracker.
 - `lib/treg.mjs`: treg calls over HTTP when a key is set (settings or `TREG_TOKEN`), otherwise through the `treg` CLI. `tregStatus` checks a key and reads the balance.
 - `lib/reddit.mjs`: the treg endpoints used (post search, locked/archived lookup, thread comments, subreddit rules) and their normalisers.
-- `lib/claude.mjs`: runs `claude -p` headless with a JSON schema. It removes `ANTHROPIC_API_KEY` from the environment so the call uses the claude.ai plan, and it passes no tools and no MCP servers.
+- `lib/claude.mjs`: runs `claude -p` headless with a JSON schema. It removes every `ANTHROPIC_*` and `CLAUDE_CODE_USE_*` variable from the environment and passes `--restricted`, which skips your settings files, so the call uses the claude.ai plan; `claudeStatus` checks the sign-in the same way. It passes no tools and no MCP servers.
 - `lib/prompts.mjs`: system prompts and schemas for scoring, mention checks, drafting and "Fill in from my website".
 - `lib/cleanup.mjs`: the cleanup round. The default rules are `prompts/cleanup-rules.md`; the user's edits are saved as `cleanup-rules.md` in the root and win.
 - `lib/site.mjs`: reads a product website (home page plus up to 7 linked pages) into text.
