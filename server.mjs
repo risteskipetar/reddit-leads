@@ -13,7 +13,7 @@ import { pull, isPulling } from './lib/pull.mjs';
 import { listThreads, context, draft, cleanupReply, update } from './lib/threads.mjs';
 
 const PORT = Number(process.env.LEADS_PORT || 43917);
-const VERSION = 2;
+const VERSION = 3;
 
 // Started from a skill or launchd, PATH can miss where treg and claude live.
 process.env.PATH = [path.join(os.homedir(), '.local/bin'), '/opt/homebrew/bin', '/usr/local/bin', process.env.PATH].join(':');

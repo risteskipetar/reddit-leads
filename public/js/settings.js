@@ -102,7 +102,7 @@ export function renderSettings() {
 
     <section class="group">
       <h2 class="subhead">treg</h2>
-      <p class="hint">Reddit searches, comments and subreddit rules come through treg and are paid from your treg balance, about 3¢ a pull.</p>
+      <p class="hint">Reddit searches, comments and subreddit rules come through treg and are paid from your treg balance, about 8¢ a pull.</p>
       <div class="status-row">${tregLine}</div>
       <form id="treg-form" class="row" autocomplete="off">
         <input class="input" type="password" name="tregToken" placeholder="${t.savedKey ? 'Paste a new key to replace it' : 'Paste a treg key'}" spellcheck="false" aria-label="treg key">

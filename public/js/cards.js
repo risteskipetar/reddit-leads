@@ -3,6 +3,9 @@
 
 import { state, esc, ago, hasReply } from './core.js';
 
+// Why a pull put a lead in Ignored without Claude Code sorting it out.
+const CLOSED = { locked: 'Locked on Reddit', archived: 'Archived on Reddit' };
+
 function ruleChip(check) {
   if (check === 'ok') return '<span class="chip chip--ok">Rules allow it</span>';
   if (check === 'careful') return '<span class="chip chip--careful">Check the rules</span>';
@@ -34,7 +37,7 @@ export function cardHTML(t) {
     t.status === 'posted'
       ? `<span class="chip chip--posted">Posted ${esc(ago(t.postedAt))}</span>`
       : t.status === 'noise'
-        ? '<span class="chip">Sorted out</span>'
+        ? `<span class="chip">${CLOSED[t.closed] || 'Sorted out'}</span>`
         : t.status === 'ignored'
           ? '<span class="chip">Ignored</span>'
           : hasReply(t)

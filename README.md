@@ -21,7 +21,7 @@ Brought to you by:
 
 - Node 20 or later. There are no packages to install.
 - [Claude Code](https://claude.com/claude-code), signed in with a claude.ai plan. Sorting threads and writing drafts then use your plan, not API credits.
-- A [treg](https://treg.to) account with a little balance, for Reddit data. A pull costs about 3¢.
+- A [treg](https://treg.to) account with a little balance, for Reddit data. A pull costs about 8¢.
 - A Mac for `./open.sh`. On Linux or Windows, `npm start` should work, but it hasn't been tested there.
 
 ## How to run it
@@ -64,7 +64,7 @@ If it fails, read the last lines of `~/code/reddit-leads/server.log` and say wha
 
 ## How it works
 
-- **Pull new** searches Reddit through treg, skips every thread already in the tracker, then Claude Code scores what's left. Threads under the match cut-off go to Ignored as "Sorted out", so you can still check them.
+- **Pull new** searches Reddit through treg, skips every thread already in the tracker, then Claude Code scores what's left. Threads under the match cut-off go to Ignored as "Sorted out", so you can still check them. Leads that pass are looked up once more, and the ones locked or archived on Reddit go to Ignored too, since nobody can reply there.
 - **Mentions** are posts and comments that name the product. Claude Code checks each one is really about the product, not the same words used for something else.
 - **Reply** loads the thread's comments and the subreddit's rules (rules are cached for 7 days). **Draft reply** asks Claude Code for a reply that reads like a comment, not an ad: something useful about the poster's problem first, then the product in a sentence that says you made it, with one or two of its facts and no prices unless they asked. It then checks the reply against the subreddit's rules.
 - **Cleanup round**: after each draft, a second Claude Code pass edits it with the cleanup rules ([prompts/cleanup-rules.md](prompts/cleanup-rules.md)) to take out the habits that make writing read as AI, and anything that still reads like an ad. The panel shows what changed and the text before cleanup. **Clean up** runs the same pass on whatever is in the box, your own writing included. Turn the automatic round off in Settings.

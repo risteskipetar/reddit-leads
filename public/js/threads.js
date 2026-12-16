@@ -69,7 +69,7 @@ const COPY = {
   leads: (p) => ['Leads', `Threads where someone could use ${p?.short || 'your product'}. You reply from your own account.`],
   mentions: (p) => ['Mentions', `Posts and comments that name ${p?.name || 'your product'}.`],
   posted: () => ['Posted', 'Replies you posted, with a link to each one.'],
-  ignored: () => ['Ignored', 'Threads you ignored, and the ones Claude Code sorted out as a poor fit.'],
+  ignored: () => ['Ignored', 'Threads you ignored, the ones Claude Code sorted out as a poor fit, and leads locked or archived on Reddit.'],
 };
 
 function emptyHTML() {
@@ -130,8 +130,9 @@ export async function pull() {
   renderSidebar();
   try {
     const r = await api('/api/pull', { method: 'POST', body: { product: state.product } });
-    toast(`${r.added} new thread${r.added === 1 ? '' : 's'} · ${r.filtered} sorted out · ${cents(r.costUsd)}`);
+    toast(`${r.added} new thread${r.added === 1 ? '' : 's'} · ${r.filtered} sorted out${r.closed ? ` · ${r.closed} locked or archived` : ''} · ${cents(r.costUsd)}`);
     if (r.failed.length) toast(`These searches failed: ${r.failed.join(', ')}. The next pull tries them again.`, 'error');
+    if (r.unchecked) toast(`Couldn’t check whether ${r.unchecked} new thread${r.unchecked === 1 ? ' is' : 's are'} locked. ${r.unchecked === 1 ? 'It’s' : 'They’re'} in Leads anyway.`, 'error');
     await loadThreads();
   } catch (e) {
     toast(e.message, 'error');
