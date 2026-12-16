@@ -70,7 +70,7 @@ If it fails, read the last lines of `~/code/reddit-leads/server.log` and say wha
 - **Cleanup round**: after each draft, a second Claude Code pass edits it with the cleanup rules ([prompts/cleanup-rules.md](prompts/cleanup-rules.md)) to take out the habits that make writing read as AI, and anything that still reads like an ad. The panel shows what changed and the text before cleanup. **Clean up** runs the same pass on whatever is in the box, your own writing included. Turn the automatic round off in Settings.
 - **Copy**, **Open on Reddit**, post it yourself, then **Mark posted** (paste the link to your comment if you want it tracked). **Ignore** hides a thread for good; **Restore** brings it back.
 
-Claude Code runs with no MCP servers and no tools, and with the API key removed from its environment, so Reddit text can't make it do anything but write a draft. The one exception is "Fill in from my website", which may use WebFetch to read your site when its pages are built by JavaScript.
+Claude Code runs with no MCP servers and no tools, so Reddit text can't make it do anything but write a draft. Every `ANTHROPIC_*` and `CLAUDE_CODE_USE_*` variable (API keys, tokens, base URLs, Bedrock, Vertex and the rest) is removed from its environment and your Claude Code settings files are skipped, so it runs on your claude.ai plan and nowhere else. The one exception is "Fill in from my website", which may use WebFetch to read your site when its pages are built by JavaScript.
 
 The server listens on your machine only, and the API answers only the dashboard's own page, so another website open in your browser can't start a pull or a draft.
 
@@ -89,7 +89,7 @@ You can edit the files by hand; the server reads them fresh, so a page reload is
 ## Settings
 
 - **treg**: paste a key, and it's checked with treg before it's saved. It's stored in `settings.json` (owner-only, git-ignored) and never sent back to the page in full. `TREG_TOKEN` in the environment works too, and without either the app uses the treg CLI's sign-in if it's installed.
-- **Claude Code**: shows whether it's signed in, and warns when it's using an API key.
+- **Claude Code**: shows whether it's signed in, and warns when it isn't on your claude.ai plan (an API key, or Bedrock, Vertex or Foundry set by your organization).
 - **Pulls**, for every product: how far back a pull looks (past week, month, 3 months, 6 months, year, 2 years, any time, or between two dates) and which threads to keep, by Claude Code's 0 to 100 match score. Reddit's search only narrows to the past week, month or year, or all time, so for other windows a pull searches the smallest period that covers it and keeps the threads posted inside it.
 - **Replies**: how long drafts run: Short (two to four sentences, the default), Medium or Detailed. For one longer draft, type "longer" next to Redraft.
 - **Models**: one each for sorting threads, writing replies and the cleanup round (Haiku, Sonnet, Opus or Fable; replies can use Claude Code's default, and the cleanup round the replies model).
